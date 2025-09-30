@@ -41,9 +41,9 @@ public class Main {
     static void gameLoop(int[] hp) {
         while (hp[0] > 0 && hp[1] > 0) {
             int[] hpArray = Attack(hp[0], hp[1]);
-
             System.out.println("New Hp of player is " + hpArray[1]);
             System.out.println("New Hp of enemy is " + hpArray[0]);
+            myScanner.nextLine();
 
             if (hpArray[0] <= 0) {
                 System.out.println("You won");
@@ -71,8 +71,12 @@ public class Main {
     static int[] Attack(int attackerHP, int playerHp) {
         int damage = randomGenerator.nextInt(20, 80);
 
+
         int newPlayerHp = playerHp - damage;
         int newAttackerHp = attackerHP - damage;
+
+        System.out.println("Player deals " + damage + " towards enemy, the enemy now has " + newAttackerHp);
+        System.out.println("Enemy deals " + damage + " towards player, the enemy now has " + newAttackerHp);
 
         int[] returnArray = {newAttackerHp, newPlayerHp};
         return returnArray;
